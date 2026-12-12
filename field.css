@@ -1,0 +1,1285 @@
+/* =========================================================
+   Pebble Club — field notes
+   ========================================================= */
+
+.page-field {
+  background:
+    radial-gradient(circle at 90% 5%, rgba(199, 197, 245, 0.2), transparent 23%),
+    var(--paper);
+}
+
+.field-hero {
+  padding-bottom: clamp(34px, 4.8vw, 60px);
+}
+
+.field-hero .display-lg {
+  max-width: 860px;
+}
+
+/* ---------- Horizontal index strip ---------- */
+.field-index-strip {
+  position: relative;
+  z-index: 1;
+  padding: 14px 0;
+  background: var(--ink);
+  color: #eef4e8;
+  transform: rotate(-0.4deg) scale(1.006);
+}
+
+.field-index-strip__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  font-size: 0.58rem;
+  font-weight: 650;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.field-index-strip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.field-index-strip span::before {
+  content: "✦";
+  color: var(--sun);
+  font-size: 0.66rem;
+}
+
+/* ---------- Specimen section ---------- */
+.specimen-section {
+  padding-top: clamp(72px, 8.5vw, 116px);
+}
+
+.specimen-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(290px, 0.55fr);
+  align-items: end;
+  gap: clamp(34px, 6vw, 85px);
+  margin-bottom: clamp(34px, 4.5vw, 50px);
+}
+
+.specimen-heading h2,
+.margin-heading h2 {
+  margin-top: 21px;
+  font-family: var(--display);
+  font-size: clamp(3rem, 5.7vw, 5.3rem);
+  font-weight: 530;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+}
+
+.specimen-heading h2 em,
+.margin-heading h2 em {
+  font-weight: 350;
+  font-style: italic;
+}
+
+.specimen-heading .lede {
+  max-width: 340px;
+  padding-bottom: 5px;
+}
+
+.specimen-lab {
+  position: relative;
+  overflow: hidden;
+  padding: 13px;
+  border-radius: 36px;
+  background: #09292b;
+  color: #f7f2e4;
+  box-shadow: 0 30px 80px rgba(4, 29, 30, 0.17);
+}
+
+.specimen-lab::before {
+  content: "";
+  position: absolute;
+  top: -250px;
+  left: -210px;
+  width: 550px;
+  height: 550px;
+  border: 1px solid rgba(220, 243, 230, 0.08);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 70px rgba(220, 243, 230, 0.015),
+    0 0 0 140px rgba(220, 243, 230, 0.01);
+  pointer-events: none;
+}
+
+.specimen-lab__topline {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 6px 12px 17px;
+  color: #8fac9f;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.specimen-lab__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.specimen-lab__status i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 4px rgba(184, 232, 213, 0.1);
+}
+
+.species-tabs {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.species-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  min-height: 76px;
+  padding: 13px 16px;
+  border: 1px solid rgba(233, 245, 232, 0.12);
+  border-radius: 15px;
+  background: transparent;
+  color: #b3c9c0;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease,
+    transform 220ms var(--ease-bounce);
+}
+
+.species-tab:hover {
+  border-color: rgba(233, 245, 232, 0.27);
+  background: rgba(255, 255, 255, 0.045);
+  color: #f7f2e4;
+}
+
+.species-tab.is-active {
+  border-color: var(--cream);
+  background: var(--cream);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.species-tab__no {
+  flex: 0 0 auto;
+  color: #6f8d82;
+  font-family: var(--display);
+  font-size: 0.67rem;
+  font-style: italic;
+}
+
+.species-tab.is-active .species-tab__no {
+  color: var(--coral);
+}
+
+.species-tab__name {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.species-tab__name strong {
+  overflow: hidden;
+  font-family: var(--display);
+  font-size: 1.08rem;
+  font-weight: 520;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.species-tab__name small {
+  overflow: hidden;
+  color: #77958a;
+  font-size: 0.57rem;
+  font-style: italic;
+  letter-spacing: 0.015em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.species-tab.is-active .species-tab__name small {
+  color: #6d837a;
+}
+
+.species-tab__mark {
+  position: relative;
+  width: 21px;
+  height: 25px;
+  flex: 0 0 auto;
+  margin-left: auto;
+  border-radius: 48% 48% 42% 42% / 40% 40% 52% 52%;
+  background: #7d9c90;
+  opacity: 0.9;
+}
+
+.species-tab__mark::before {
+  content: "";
+  position: absolute;
+  right: 4px;
+  bottom: 2px;
+  left: 4px;
+  height: 63%;
+  border-radius: 50%;
+  background: rgba(255, 249, 234, 0.8);
+}
+
+.species-tab__mark::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: 50%;
+  width: 5px;
+  height: 4px;
+  border-radius: 50% 50% 65% 65%;
+  background: var(--coral);
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+#tab-emperor .species-tab__mark {
+  background: #d4a252;
+}
+
+#tab-gentoo .species-tab__mark {
+  background: #68a99e;
+}
+
+#tab-little .species-tab__mark {
+  background: #7e91b6;
+}
+
+.species-tab.is-active .species-tab__mark {
+  opacity: 1;
+}
+
+/* ---------- Species display ---------- */
+.species-viewport {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 25px;
+  background: #f4f0e3;
+}
+
+.species-panel {
+  --species-accent: #e9a15c;
+  --species-wash-a: #d9eadc;
+  --species-wash-b: #a8d7cd;
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  min-height: 590px;
+  background: #f5f1e4;
+  color: var(--ink);
+  animation: panel-in 460ms var(--ease-out) both;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.species-panel[hidden] {
+  display: none;
+}
+
+.species-panel--emperor {
+  --species-accent: #d49a4d;
+  --species-wash-a: #e0ece0;
+  --species-wash-b: #a8d4cb;
+}
+
+.species-panel--gentoo {
+  --species-accent: #4d9d8f;
+  --species-wash-a: #e4f1e8;
+  --species-wash-b: #acdcd6;
+}
+
+.species-panel--little {
+  --species-accent: #7b8ec2;
+  --species-wash-a: #e7e4f6;
+  --species-wash-b: #bdc9e6;
+}
+
+.species-visual {
+  position: relative;
+  min-height: 590px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 10%, rgba(255, 255, 255, 0.42), transparent 43%),
+    linear-gradient(148deg, var(--species-wash-a), var(--species-wash-b));
+  isolation: isolate;
+}
+
+.species-visual::before {
+  content: "";
+  position: absolute;
+  top: -11%;
+  left: 50%;
+  width: 78%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(10, 43, 44, 0.1);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  box-shadow:
+    0 0 0 38px rgba(255, 252, 238, 0.12),
+    0 0 0 90px rgba(255, 252, 238, 0.08);
+}
+
+.species-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+  opacity: 0.075;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.species-visual__tag {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  z-index: 5;
+  padding: 7px 10px;
+  border: 1px solid rgba(10, 43, 44, 0.23);
+  border-radius: 999px;
+  background: rgba(255, 251, 239, 0.45);
+  color: #375b54;
+  font-size: 0.53rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  line-height: 1;
+  text-transform: uppercase;
+  backdrop-filter: blur(5px);
+}
+
+.species-visual__orbit {
+  position: absolute;
+  right: -12%;
+  bottom: -10%;
+  z-index: 0;
+  width: 66%;
+  aspect-ratio: 1;
+  border: 1px dashed rgba(10, 43, 44, 0.15);
+  border-radius: 50%;
+  transform: rotate(14deg);
+}
+
+.species-visual__orbit::after {
+  content: "";
+  position: absolute;
+  top: 8%;
+  left: 22%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 0 5px rgba(248, 120, 92, 0.12);
+}
+
+.species-ruler {
+  position: absolute;
+  top: 15%;
+  bottom: 11%;
+  left: 22px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 44px;
+  padding: 5px 0;
+  color: #3f665f;
+  font-size: 0.48rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+}
+
+.species-ruler::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 1px;
+  width: 1px;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(10, 43, 44, 0.25) 0 1px,
+    transparent 1px 9px
+  );
+}
+
+.species-ruler span {
+  position: relative;
+  padding-left: 6px;
+  padding-right: 4px;
+  background: rgba(228, 240, 226, 0.5);
+}
+
+.species-ruler i {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  width: 7px;
+  height: 17px;
+  border-block: 1px solid rgba(10, 43, 44, 0.3);
+}
+
+.species-portrait {
+  position: relative;
+  z-index: 2;
+  width: min(88%, 390px);
+  height: auto;
+  margin-top: auto;
+  margin-bottom: -1px;
+  filter: drop-shadow(0 24px 26px rgba(7, 46, 47, 0.19));
+  transform-origin: 50% 100%;
+  animation: portrait-arrive 850ms var(--ease-out) both;
+}
+
+@keyframes portrait-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.975);
+  }
+}
+
+.species-visual__caption {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  z-index: 5;
+  color: rgba(10, 43, 44, 0.6);
+  font-family: var(--display);
+  font-size: 0.59rem;
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+
+.species-info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(35px, 5vw, 64px);
+  overflow: hidden;
+  border-left: 1px solid rgba(10, 43, 44, 0.08);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.8), transparent 35%),
+    #f5f1e4;
+}
+
+.species-number {
+  position: absolute;
+  top: 22px;
+  right: 31px;
+  color: transparent;
+  font-family: var(--display);
+  font-size: clamp(6rem, 10vw, 10rem);
+  font-weight: 540;
+  letter-spacing: -0.08em;
+  line-height: 1;
+  -webkit-text-stroke: 1px rgba(10, 43, 44, 0.13);
+  pointer-events: none;
+  user-select: none;
+}
+
+.species-info .eyebrow {
+  position: relative;
+  z-index: 1;
+  color: #6c827a;
+}
+
+.species-info h3 {
+  position: relative;
+  z-index: 1;
+  margin-top: 13px;
+  font-family: var(--display);
+  font-size: clamp(2.7rem, 4.2vw, 4.2rem);
+  font-weight: 540;
+  letter-spacing: -0.06em;
+  line-height: 0.88;
+}
+
+.species-info h3 em {
+  font-weight: 350;
+  font-style: italic;
+}
+
+.species-latin {
+  position: relative;
+  z-index: 1;
+  margin-top: 10px;
+  color: var(--muted);
+  font-family: var(--display);
+  font-size: 0.72rem;
+  font-style: italic;
+  letter-spacing: 0.035em;
+}
+
+.species-blurb {
+  position: relative;
+  z-index: 1;
+  max-width: 460px;
+  margin-top: 21px;
+  color: #526b64;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.species-stats {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 28px;
+  padding: 16px 0;
+  border-block: 1px solid rgba(10, 43, 44, 0.12);
+}
+
+.species-stats div {
+  min-width: 0;
+  padding-right: 12px;
+}
+
+.species-stats div:not(:first-child) {
+  padding-left: 17px;
+  border-left: 1px solid rgba(10, 43, 44, 0.1);
+}
+
+.species-stats dt {
+  margin-bottom: 4px;
+  color: #70867e;
+  font-size: 0.53rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.species-stats dd {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 0.91rem;
+  font-weight: 450;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.species-fact {
+  position: relative;
+  z-index: 1;
+  margin-top: 22px;
+  padding: 17px 18px 17px 20px;
+  border-left: 2px solid var(--species-accent);
+  background: rgba(255, 252, 241, 0.62);
+  color: #4a655f;
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+.species-fact span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--species-accent);
+  font-size: 0.52rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.species-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 20px;
+}
+
+.species-chips .chip {
+  min-height: 27px;
+  border-color: rgba(10, 43, 44, 0.16);
+  color: #5c736b;
+  font-size: 0.62rem;
+}
+
+.specimen-lab__footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 12px 5px;
+  color: #779187;
+  font-family: var(--display);
+  font-size: 0.6rem;
+  font-style: italic;
+}
+
+.specimen-lab__coords {
+  font-family: var(--sans);
+  font-size: 0.53rem;
+  font-style: normal;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+/* ---------- Marginalia notes ---------- */
+.margin-notes {
+  position: relative;
+  margin-top: clamp(74px, 9vw, 125px);
+  padding-block: clamp(76px, 9vw, 122px);
+  background:
+    linear-gradient(rgba(255, 252, 241, 0.56), rgba(255, 252, 241, 0.56)),
+    repeating-linear-gradient(0deg, transparent 0 39px, rgba(10, 43, 44, 0.045) 39px 40px),
+    #e9e5d7;
+  border-block: 1px solid var(--line);
+}
+
+.margin-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.55fr);
+  align-items: end;
+  gap: clamp(32px, 6vw, 80px);
+  margin-bottom: clamp(42px, 5vw, 62px);
+}
+
+.margin-heading .lede {
+  max-width: 360px;
+  padding-bottom: 4px;
+}
+
+.note-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(17px, 2.3vw, 30px);
+  padding: 15px 6px 26px;
+}
+
+.field-note {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 345px;
+  padding: 38px clamp(23px, 2.5vw, 34px) 29px;
+  border: 1px solid rgba(10, 43, 44, 0.15);
+  border-radius: 3px 7px 4px 2px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.8), transparent 34%),
+    #fffaf0;
+  box-shadow: 0 18px 35px rgba(7, 36, 37, 0.08);
+  transform: rotate(-0.85deg);
+  transition:
+    transform 380ms var(--ease-out),
+    box-shadow 380ms var(--ease-out);
+}
+
+.field-note--two {
+  top: 13px;
+  transform: rotate(0.9deg);
+}
+
+.field-note--three {
+  top: 2px;
+  transform: rotate(-0.35deg);
+}
+
+.field-note:hover {
+  z-index: 2;
+  box-shadow: 0 25px 45px rgba(7, 36, 37, 0.12);
+  transform: translateY(-7px) rotate(0deg);
+}
+
+.field-note__tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 76px;
+  height: 24px;
+  background: rgba(196, 222, 205, 0.78);
+  clip-path: polygon(4% 8%, 97% 0, 100% 88%, 0 100%);
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+.field-note--two .field-note__tape {
+  width: 63px;
+  background: rgba(248, 209, 187, 0.72);
+  transform: translateX(-50%) rotate(4deg);
+}
+
+.field-note--three .field-note__tape {
+  background: rgba(210, 207, 239, 0.78);
+  transform: translateX(-50%) rotate(-5deg);
+}
+
+.field-note__meta {
+  color: #7a8c83;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.field-note__icon {
+  width: 52px;
+  height: 52px;
+  margin-top: 28px;
+  color: var(--ink);
+}
+
+.field-note__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.field-note h3 {
+  max-width: 285px;
+  margin-top: 18px;
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 2.1vw, 2rem);
+  font-weight: 470;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+
+.field-note > p:not(.field-note__meta) {
+  max-width: 290px;
+  margin-top: 14px;
+  color: #617770;
+  font-size: 0.8rem;
+  line-height: 1.68;
+}
+
+.field-note__number {
+  position: absolute;
+  right: 23px;
+  bottom: 19px;
+  color: var(--coral);
+  font-family: var(--display);
+  font-size: 0.68rem;
+  font-style: italic;
+}
+
+/* ---------- Care section ---------- */
+.care-section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(80px, 9vw, 125px) 0 clamp(68px, 7.5vw, 98px);
+  background:
+    radial-gradient(circle at 95% 20%, rgba(98, 194, 179, 0.2), transparent 29%),
+    radial-gradient(circle at 8% 90%, rgba(199, 197, 245, 0.11), transparent 26%),
+    #09292b;
+  color: #f7f2e4;
+}
+
+.care-section::before {
+  content: "";
+  position: absolute;
+  top: -190px;
+  right: -110px;
+  width: 470px;
+  height: 470px;
+  border: 1px solid rgba(220, 243, 230, 0.08);
+  border-radius: 50%;
+  box-shadow: 0 0 0 70px rgba(220, 243, 230, 0.018);
+  pointer-events: none;
+}
+
+.care-intro {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.55fr);
+  align-items: end;
+  gap: clamp(30px, 6vw, 83px);
+}
+
+.care-intro h2 {
+  margin-top: 22px;
+  font-family: var(--display);
+  font-size: clamp(3.3rem, 6.1vw, 6rem);
+  font-weight: 520;
+  letter-spacing: -0.063em;
+  line-height: 0.87;
+}
+
+.care-intro h2 em {
+  font-weight: 340;
+  font-style: italic;
+  color: var(--sun);
+}
+
+.care-intro > p {
+  max-width: 355px;
+  padding-bottom: 6px;
+  color: #a8c0b8;
+  font-size: 0.9rem;
+  line-height: 1.72;
+}
+
+.care-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(48px, 6vw, 75px);
+  border-top: 1px solid rgba(236, 246, 234, 0.16);
+}
+
+.care-item {
+  padding: 31px clamp(20px, 3vw, 38px) 33px;
+  border-right: 1px solid rgba(236, 246, 234, 0.12);
+}
+
+.care-item:first-child {
+  padding-left: 0;
+}
+
+.care-item:last-child {
+  border-right: 0;
+}
+
+.care-item__number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  border: 1px solid rgba(236, 246, 234, 0.24);
+  border-radius: 50%;
+  color: var(--sun);
+  font-family: var(--display);
+  font-size: 0.66rem;
+  font-style: italic;
+}
+
+.care-item h3 {
+  margin-top: 21px;
+  font-family: var(--display);
+  font-size: clamp(1.55rem, 2.1vw, 2rem);
+  font-weight: 440;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.care-item p {
+  max-width: 275px;
+  margin-top: 12px;
+  color: #a1bab2;
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+.care-cta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin-top: 20px;
+  padding-top: 31px;
+  border-top: 1px solid rgba(236, 246, 234, 0.16);
+}
+
+.care-cta p {
+  color: var(--mint);
+  font-family: var(--display);
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  font-style: italic;
+  letter-spacing: -0.025em;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
+  .species-panel {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  }
+
+  .species-info {
+    padding: 38px 32px;
+  }
+
+  .species-visual {
+    min-height: 565px;
+  }
+
+  .species-panel {
+    min-height: 565px;
+  }
+
+  .species-ruler {
+    left: 15px;
+  }
+
+  .species-visual__tag {
+    left: 15px;
+    max-width: 110px;
+  }
+}
+
+@media (max-width: 940px) {
+  .specimen-heading,
+  .margin-heading,
+  .care-intro {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .specimen-heading .lede,
+  .margin-heading .lede,
+  .care-intro > p {
+    max-width: 500px;
+  }
+
+  .field-index-strip__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px 24px;
+  }
+
+  .species-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .species-visual {
+    min-height: 490px;
+  }
+
+  .species-portrait {
+    width: min(64%, 330px);
+  }
+
+  .species-info {
+    border-top: 1px solid rgba(10, 43, 44, 0.08);
+    border-left: 0;
+    padding: 40px clamp(24px, 6vw, 54px) 46px;
+  }
+
+  .species-number {
+    top: 22px;
+    font-size: 8rem;
+  }
+
+  .species-blurb {
+    max-width: 580px;
+  }
+
+  .note-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .field-note--three {
+    grid-column: span 2;
+    min-height: 285px;
+    max-width: calc(50% - 9px);
+    top: -8px;
+    justify-self: center;
+  }
+
+  .care-grid {
+    grid-template-columns: 1fr;
+    border-top: 0;
+  }
+
+  .care-item,
+  .care-item:first-child {
+    max-width: 600px;
+    padding: 26px 0;
+    border-top: 1px solid rgba(236, 246, 234, 0.14);
+    border-right: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .field-index-strip {
+    transform: none;
+  }
+
+  .field-index-strip__inner {
+    gap: 8px 18px;
+    font-size: 0.53rem;
+  }
+
+  .field-index-strip span:nth-child(3),
+  .field-index-strip span:nth-child(4) {
+    display: none;
+  }
+
+  .field-index-strip__inner {
+    display: flex;
+  }
+
+  .specimen-lab {
+    padding: 8px;
+    border-radius: 25px;
+  }
+
+  .specimen-lab__topline {
+    padding: 5px 7px 12px;
+    font-size: 0.49rem;
+  }
+
+  .specimen-lab__label {
+    max-width: 170px;
+  }
+
+  .species-tabs {
+    gap: 4px;
+  }
+
+  .species-tab {
+    min-height: 67px;
+    gap: 7px;
+    padding: 10px;
+    border-radius: 11px;
+  }
+
+  .species-tab__no {
+    display: none;
+  }
+
+  .species-tab__name strong {
+    font-size: 0.94rem;
+  }
+
+  .species-tab__name small {
+    display: none;
+  }
+
+  .species-tab__mark {
+    display: none;
+  }
+
+  .species-viewport {
+    border-radius: 18px;
+  }
+
+  .species-visual {
+    min-height: 410px;
+  }
+
+  .species-portrait {
+    width: min(72%, 285px);
+  }
+
+  .species-ruler {
+    top: 12%;
+    bottom: 13%;
+  }
+
+  .species-visual__caption {
+    right: 15px;
+    bottom: 13px;
+    font-size: 0.52rem;
+  }
+
+  .species-info {
+    padding: 32px 23px 35px;
+  }
+
+  .species-number {
+    top: 13px;
+    right: 19px;
+    font-size: 6.7rem;
+  }
+
+  .species-info h3 {
+    font-size: clamp(2.5rem, 11vw, 3.5rem);
+  }
+
+  .species-stats {
+    gap: 0;
+    margin-top: 23px;
+    padding: 13px 0;
+  }
+
+  .species-stats div {
+    padding-right: 6px;
+  }
+
+  .species-stats div:not(:first-child) {
+    padding-left: 10px;
+  }
+
+  .species-stats dd {
+    font-size: 0.8rem;
+  }
+
+  .species-fact {
+    padding: 14px;
+    font-size: 0.74rem;
+  }
+
+  .specimen-lab__footer {
+    padding: 10px 7px 4px;
+    font-size: 0.5rem;
+  }
+
+  .specimen-lab__coords {
+    display: none;
+  }
+
+  .margin-notes {
+    margin-top: 60px;
+    padding-block: 66px;
+  }
+
+  .margin-heading h2,
+  .specimen-heading h2 {
+    font-size: clamp(2.8rem, 12vw, 4.2rem);
+  }
+
+  .note-grid {
+    grid-template-columns: 1fr;
+    gap: 27px;
+    padding-inline: 3px;
+  }
+
+  .field-note,
+  .field-note--two,
+  .field-note--three {
+    top: 0;
+    max-width: none;
+    min-height: 310px;
+    grid-column: auto;
+    justify-self: stretch;
+  }
+
+  .field-note--two {
+    transform: rotate(0.55deg);
+  }
+
+  .field-note h3 {
+    font-size: 1.8rem;
+  }
+
+  .care-section {
+    padding-block: 69px 57px;
+  }
+
+  .care-intro h2 {
+    font-size: clamp(3rem, 13vw, 4.5rem);
+  }
+
+  .care-grid {
+    margin-top: 35px;
+  }
+
+  .care-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 23px;
+    margin-top: 2px;
+    padding-top: 27px;
+  }
+
+  .care-cta .btn {
+    width: 100%;
+    max-width: 330px;
+  }
+
+  .care-cta p {
+    max-width: 330px;
+  }
+}
+
+@media (max-width: 430px) {
+  .species-tab {
+    padding: 10px 6px;
+  }
+
+  .species-tab__name strong {
+    font-size: 0.81rem;
+  }
+
+  .species-tab__name {
+    align-items: center;
+  }
+
+  .species-tab {
+    justify-content: center;
+  }
+
+  .species-tabs {
+    margin-bottom: 4px;
+  }
+
+  .species-visual {
+    min-height: 350px;
+  }
+
+  .species-portrait {
+    width: 82%;
+  }
+
+  .species-ruler {
+    font-size: 0.4rem;
+  }
+
+  .species-visual__tag {
+    top: 13px;
+    left: 12px;
+    font-size: 0.43rem;
+    max-width: 92px;
+    line-height: 1.3;
+  }
+
+  .species-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 13px 0;
+  }
+
+  .species-stats div:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .species-stats div:nth-child(2) {
+    border-left: 1px solid rgba(10, 43, 44, 0.1);
+  }
+
+  .species-chips .chip {
+    font-size: 0.56rem;
+  }
+
+  .field-index-strip span:nth-child(2) {
+    display: none;
+  }
+
+  .field-index-strip__inner {
+    justify-content: flex-start;
+  }
+}

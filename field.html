@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e6">
+  <meta name="description" content="Pebble Club field notes: meet the emperor, gentoo, and little blue penguins, plus a few things worth knowing about their icy world.">
+  <title>Field Notes — Pebble Club</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230a2b2c'/%3E%3Cellipse cx='32' cy='39' rx='15' ry='17' fill='%23f3f1e6'/%3E%3Ccircle cx='32' cy='24' r='13' fill='%230a2b2c'/%3E%3Ccircle cx='27' cy='23' r='2.5' fill='%23f3f1e6'/%3E%3Ccircle cx='37' cy='23' r='2.5' fill='%23f3f1e6'/%3E%3Cpath d='m32 25 5 5-5 5-5-5 5-5Z' fill='%23f8785c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="field.css">
+  <script src="site.js" defer></script>
+  <script src="field.js" defer></script>
+</head>
+<body class="page-field">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-site-header>
+    <div class="shell site-header__inner">
+      <a class="brand" href="index.html" aria-label="Pebble Club home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M20 5.5c7.2 0 11.5 5 11.5 13.8 0 9.1-4.8 15.2-11.5 15.2S8.5 28.4 8.5 19.3C8.5 10.5 12.8 5.5 20 5.5Z" fill="currentColor"/>
+            <ellipse cx="20" cy="23.5" rx="6.5" ry="7.3" fill="#f3f1e6"/>
+            <circle cx="16.7" cy="15.7" r="1.5" fill="#f3f1e6"/>
+            <circle cx="23.3" cy="15.7" r="1.5" fill="#f3f1e6"/>
+            <path d="m20 17.8 3 3.2-3 3.4-3-3.4 3-3.2Z" fill="#f8785c"/>
+          </svg>
+        </span>
+        <span>Pebble Club<sup>®</sup></span>
+      </a>
+
+      <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation" data-nav>
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="play.html">The game</a>
+        <a class="nav-link" href="field.html" aria-current="page">Field notes</a>
+      </nav>
+
+      <a class="header-cta" href="play.html">
+        <span>Waddle in</span>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4 10h11M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation" data-menu-toggle>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="subpage-hero field-hero">
+      <div class="shell subpage-hero__grid">
+        <div>
+          <p class="eyebrow" data-reveal>Field notes · Vol. 01</p>
+          <h1 class="display-lg" data-reveal style="--reveal-delay: 70ms">Birds of a<br><em>cold feather.</em></h1>
+        </div>
+        <aside class="subpage-hero__aside" data-reveal style="--reveal-delay: 140ms">
+          <span class="stamp">A highly unscientific guide</span>
+          <p>
+            Eighteen species. Zero interest in flying. A collective talent for looking
+            unbothered while standing on the world's least forgiving dance floor.
+          </p>
+          <span class="orbit-note">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1"/>
+              <path d="m16 6 3 10-3 10-3-10 3-10Z" fill="currentColor"/>
+              <circle cx="16" cy="16" r="2.5" fill="currentColor"/>
+            </svg>
+            The Southern Hemisphere, mostly.
+          </span>
+        </aside>
+      </div>
+    </section>
+
+    <div class="field-index-strip" aria-hidden="true">
+      <div class="shell field-index-strip__inner">
+        <span>Latitude 64° 00′ S</span>
+        <span>18 known species</span>
+        <span>Snack of choice: fish</span>
+        <span>Waddle rating: exceptional</span>
+      </div>
+    </div>
+
+    <section class="specimen-section section" aria-labelledby="usual-suspects">
+      <div class="shell">
+        <div class="specimen-heading">
+          <div data-reveal>
+            <p class="kicker-number"><span>01</span> The usual suspects</p>
+            <h2 id="usual-suspects">A closer <em>look.</em></h2>
+          </div>
+          <p class="lede" data-reveal style="--reveal-delay: 90ms">
+            Three very different answers to the same question: how does one bird
+            make the coldest place on Earth feel like home? Choose a specimen.
+          </p>
+        </div>
+
+        <div class="specimen-lab" data-specimen-lab data-reveal>
+          <div class="specimen-lab__topline">
+            <span class="specimen-lab__label">Pebble Club · Natural history dept.</span>
+            <span class="specimen-lab__status"><i></i> Specimens awake</span>
+          </div>
+
+          <div class="species-tabs" role="tablist" aria-label="Choose a penguin species">
+            <button class="species-tab is-active" type="button" role="tab" id="tab-emperor" aria-selected="true" aria-controls="panel-emperor" tabindex="0" data-species="emperor">
+              <span class="species-tab__no">01</span>
+              <span class="species-tab__name"><strong>Emperor</strong><small>Aptenodytes forsteri</small></span>
+              <span class="species-tab__mark" aria-hidden="true"></span>
+            </button>
+            <button class="species-tab" type="button" role="tab" id="tab-gentoo" aria-selected="false" aria-controls="panel-gentoo" tabindex="-1" data-species="gentoo">
+              <span class="species-tab__no">02</span>
+              <span class="species-tab__name"><strong>Gentoo</strong><small>Pygoscelis papua</small></span>
+              <span class="species-tab__mark" aria-hidden="true"></span>
+            </button>
+            <button class="species-tab" type="button" role="tab" id="tab-little" aria-selected="false" aria-controls="panel-little" tabindex="-1" data-species="little">
+              <span class="species-tab__no">03</span>
+              <span class="species-tab__name"><strong>Little blue</strong><small>Eudyptula minor</small></span>
+              <span class="species-tab__mark" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="species-viewport">
+            <section class="species-panel species-panel--emperor" id="panel-emperor" role="tabpanel" aria-labelledby="tab-emperor" data-panel="emperor" tabindex="0">
+              <div class="species-visual">
+                <span class="species-visual__tag">Specimen 01 · Antarctic royalty</span>
+                <div class="species-visual__orbit" aria-hidden="true"></div>
+                <div class="species-ruler" aria-hidden="true"><span>120 cm</span><i></i><span>0 cm</span></div>
+
+                <svg class="species-portrait" viewBox="0 0 340 430" role="img" aria-label="Illustration of an adult emperor penguin with golden neck patches">
+                  <defs>
+                    <linearGradient id="emperor-body" x1="112" y1="70" x2="256" y2="382" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#31565b"/>
+                      <stop offset=".45" stop-color="#122f37"/>
+                      <stop offset="1" stop-color="#071f27"/>
+                    </linearGradient>
+                    <linearGradient id="emperor-belly" x1="170" y1="160" x2="170" y2="388" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#fff9e8"/>
+                      <stop offset=".8" stop-color="#f1ead5"/>
+                      <stop offset="1" stop-color="#dfe0cf"/>
+                    </linearGradient>
+                    <linearGradient id="emperor-gold" x1="101" y1="130" x2="139" y2="189" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#ffd36f"/>
+                      <stop offset="1" stop-color="#f39a52"/>
+                    </linearGradient>
+                    <radialGradient id="emperor-halo" cx="0" cy="0" r="1" gradientTransform="translate(170 270) rotate(90) scale(180 105)" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#7fd8ce" stop-opacity=".34"/>
+                      <stop offset="1" stop-color="#7fd8ce" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <ellipse cx="171" cy="404" rx="105" ry="18" fill="#03191d" opacity=".2"/>
+                  <ellipse cx="170" cy="315" rx="126" ry="120" fill="url(#emperor-halo)"/>
+                  <path d="M122 385c-9 6-14 14-11 21 4 8 28 10 44 5 11-3 8-17-1-24l-32-2Z" fill="#f2a057"/>
+                  <path d="M219 385c9 6 14 14 11 21-4 8-28 10-44 5-11-3-8-17 1-24l32-2Z" fill="#f2a057"/>
+                  <path d="M170 24c39 0 69 32 77 94 6 46 4 127-7 194-8 47-32 82-70 82s-62-35-70-82c-11-67-13-148-7-194 8-62 38-94 77-94Z" fill="url(#emperor-body)"/>
+                  <path d="M104 136c-6 44 10 87 33 110 6 6 8 18 1 23-23 16-38 70-32 117l-10-1c-12-60-7-133 5-184 8-35 1-60-3-76 0 2 5 6 6 11Z" fill="#091f26" opacity=".78"/>
+                  <path d="M170 151c38 0 64 26 68 75 3 42-2 105-14 139-9 29-30 49-54 49s-45-20-54-49c-12-34-17-97-14-139 4-49 30-75 68-75Z" fill="url(#emperor-belly)"/>
+                  <path d="M170 156c-29 0-52 18-59 53-7 35-7 81-1 118 5 32 27 57 60 72-20-20-30-53-32-84-3-44 0-86 8-117 4-16 12-29 24-42Z" fill="#fffef6" opacity=".32"/>
+                  <path d="M110 118c-3 28 1 53 13 77 7 13 17 21 28 23-1 11-10 18-21 16-20-4-36-34-37-70-1-23 5-42 17-46Z" fill="url(#emperor-gold)"/>
+                  <path d="M230 118c3 28-1 53-13 77-7 13-17 21-28 23 1 11 10 18 21 16 20-4 36-34 37-70 1-23-5-42-17-46Z" fill="url(#emperor-gold)"/>
+                  <path d="M170 68c24 0 40 17 42 44 1 21-6 40-18 51-8 8-16 14-24 14s-16-6-24-14c-12-11-19-30-18-51 2-27 18-44 42-44Z" fill="#102d34"/>
+                  <path d="M152 91c8-5 19-5 27 0-2 9-8 15-14 15s-11-6-13-15Z" fill="#fff9e7" opacity=".92"/>
+                  <path d="M188 91c-8-5-19-5-27 0 2 9 8 15 14 15s11-6 13-15Z" fill="#fff9e7" opacity=".92"/>
+                  <circle cx="161" cy="100" r="3.2" fill="#061d23"/>
+                  <circle cx="179" cy="100" r="3.2" fill="#061d23"/>
+                  <circle cx="162" cy="99" r="1" fill="#fff"/>
+                  <circle cx="180" cy="99" r="1" fill="#fff"/>
+                  <path d="M170 105c7 0 11 4 10 12l-6 36c-1 7-7 7-8 0l-6-36c-1-8 3-12 10-12Z" fill="#4a5d5c"/>
+                  <path d="M162 127c5 2 11 2 16 0" stroke="#e78d54" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M232 236c12 10 24 36 24 63 0 31-11 60-24 71-8 7-14-7-12-30 2-33 3-71 2-90 0-11 4-19 10-14Z" fill="#0b252c"/>
+                  <path d="M147 328c11 18 33 26 57 13" stroke="#cacbbd" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+                  <circle cx="135" cy="337" r="3.2" fill="#f7f1df" opacity=".55"/>
+                </svg>
+
+                <span class="species-visual__caption">Fig. A — built for minus forty</span>
+              </div>
+
+              <div class="species-info">
+                <span class="species-number" aria-hidden="true">01</span>
+                <p class="eyebrow">The tall one</p>
+                <h3>Emperor <em>penguin</em></h3>
+                <p class="species-latin">Aptenodytes forsteri</p>
+                <p class="species-blurb">
+                  The biggest penguin in the room, and the only one who can make standing
+                  completely still for two months look like a career move.
+                </p>
+
+                <dl class="species-stats">
+                  <div><dt>Height</dt><dd>up to 1.2 m</dd></div>
+                  <div><dt>Home</dt><dd>Antarctica</dd></div>
+                  <div><dt>Superpower</dt><dd>The huddle</dd></div>
+                </dl>
+
+                <blockquote class="species-fact">
+                  <span>Field note</span>
+                  Emperor dads balance a single egg on their feet for around 65 days,
+                  tucked under a warm fold of skin. No snack breaks. Absolute commitment.
+                </blockquote>
+
+                <ul class="species-chips" aria-label="Emperor penguin quick facts">
+                  <li class="chip">Deep diver</li>
+                  <li class="chip">Winter parent</li>
+                  <li class="chip">Up to 1.2 m</li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="species-panel species-panel--gentoo" id="panel-gentoo" role="tabpanel" aria-labelledby="tab-gentoo" data-panel="gentoo" tabindex="0" hidden>
+              <div class="species-visual">
+                <span class="species-visual__tag">Specimen 02 · The speedy one</span>
+                <div class="species-visual__orbit" aria-hidden="true"></div>
+                <div class="species-ruler" aria-hidden="true"><span>80 cm</span><i></i><span>0 cm</span></div>
+
+                <svg class="species-portrait" viewBox="0 0 340 430" role="img" aria-label="Illustration of a gentoo penguin with a white bonnet and orange beak">
+                  <defs>
+                    <linearGradient id="gentoo-body" x1="117" y1="60" x2="257" y2="382" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#2b565b"/>
+                      <stop offset=".5" stop-color="#102f35"/>
+                      <stop offset="1" stop-color="#061e25"/>
+                    </linearGradient>
+                    <linearGradient id="gentoo-belly" x1="170" y1="174" x2="170" y2="388" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#fffdf1"/>
+                      <stop offset=".82" stop-color="#f2edda"/>
+                      <stop offset="1" stop-color="#dce1d2"/>
+                    </linearGradient>
+                    <linearGradient id="gentoo-beak" x1="170" y1="120" x2="170" y2="164" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#ff9a5d"/>
+                      <stop offset="1" stop-color="#e94f3f"/>
+                    </linearGradient>
+                    <radialGradient id="gentoo-halo" cx="0" cy="0" r="1" gradientTransform="translate(170 268) rotate(90) scale(178 102)" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#b6e8dc" stop-opacity=".62"/>
+                      <stop offset="1" stop-color="#b6e8dc" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <ellipse cx="171" cy="404" rx="102" ry="18" fill="#03191d" opacity=".18"/>
+                  <ellipse cx="170" cy="315" rx="124" ry="118" fill="url(#gentoo-halo)"/>
+                  <path d="M245 324c28 19 48 36 60 57 7 12-10 17-23 7-24-17-39-34-48-51l11-13Z" fill="#0a252c"/>
+                  <path d="M124 388c-9 6-13 14-10 21 4 8 27 9 42 5 11-3 9-17 0-24l-32-2Z" fill="#f2a359"/>
+                  <path d="M217 388c9 6 13 14 10 21-4 8-27 9-42 5-11-3-9-17 0-24l32-2Z" fill="#f2a359"/>
+                  <path d="M170 47c42 0 70 29 75 87 4 41 1 111-11 167-8 38-33 68-64 68s-56-30-64-68c-12-56-15-126-11-167 5-58 33-87 75-87Z" fill="url(#gentoo-body)"/>
+                  <path d="M170 153c33 0 57 22 62 66 3 37-1 98-14 131-8 21-28 35-48 35s-40-14-48-35c-13-33-17-94-14-131 5-44 29-66 62-66Z" fill="url(#gentoo-belly)"/>
+                  <path d="M170 162c-27 0-46 18-51 52-4 27-3 61 1 87 18-14 34-40 39-71 5-31 9-53 11-68Z" fill="#fff" opacity=".35"/>
+                  <path d="M116 105c-7 34 3 66 22 89-16 1-32-16-37-43-5-28 3-52 15-46Z" fill="#0a242b"/>
+                  <path d="M224 105c7 34-3 66-22 89 16 1 32-16 37-43 5-28-3-52-15-46Z" fill="#0a242b"/>
+                  <path d="M170 50c26 0 45 15 54 42 6 17 5 38-2 50-7 11-18 20-31 30-8 5-13 10-21 10s-13-5-21-10c-13-10-24-19-31-30-7-12-8-33-2-50 9-27 28-42 54-42Z" fill="#0c2830"/>
+                  <path d="M120 86c12-17 29-27 50-27s38 10 50 27c3 5 1 9-5 8-15-4-29-3-45 4-16-7-30-8-45-4-6 1-8-3-5-8Z" fill="#fffdf1"/>
+                  <path d="M120 86c4 24 22 44 50 44s46-20 50-44c-17 6-31 8-50 8s-33-2-50-8Z" fill="#fffdf1"/>
+                  <circle cx="148" cy="111" r="12.5" fill="#071f26"/>
+                  <circle cx="192" cy="111" r="12.5" fill="#071f26"/>
+                  <circle cx="152" cy="107" r="3.5" fill="#fff"/>
+                  <circle cx="196" cy="107" r="3.5" fill="#fff"/>
+                  <path d="M170 119c10 0 17 5 15 15l-6 27c-2 8-16 8-18 0l-6-27c-2-10 5-15 15-15Z" fill="url(#gentoo-beak)"/>
+                  <path d="M159 136c7 3 15 3 22 0" stroke="#a93b32" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>
+                  <path d="M223 233c14 10 25 35 25 65 0 31-10 60-23 70-8 7-14-8-12-30 2-34 3-75 1-95-1-11 4-17 9-10Z" fill="#0b272e"/>
+                  <path d="M133 220c-10 24-10 54-3 75" stroke="#b4d8cf" stroke-width="2.5" stroke-linecap="round" opacity=".24"/>
+                  <path d="M150 347c12 10 26 14 42 10" stroke="#d0d2c3" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+                </svg>
+
+                <span class="species-visual__caption">Fig. B — fastest bird in the water</span>
+              </div>
+
+              <div class="species-info">
+                <span class="species-number" aria-hidden="true">02</span>
+                <p class="eyebrow">The quick one</p>
+                <h3>Gentoo <em>penguin</em></h3>
+                <p class="species-latin">Pygoscelis papua</p>
+                <p class="species-blurb">
+                  A penguin with a white bonnet, a bright orange beak, and somewhere to be.
+                  The gentoo is the underwater speedster of the family.
+                </p>
+
+                <dl class="species-stats">
+                  <div><dt>Height</dt><dd>about 80 cm</dd></div>
+                  <div><dt>Home</dt><dd>Sub-Antarctic islands</dd></div>
+                  <div><dt>Top speed</dt><dd>~36 km/h</dd></div>
+                </dl>
+
+                <blockquote class="species-fact">
+                  <span>Field note</span>
+                  Gentoos are the fastest penguins underwater — all flippers, no traffic.
+                  They also have one of the loudest, most enthusiastic calls in the colony.
+                </blockquote>
+
+                <ul class="species-chips" aria-label="Gentoo penguin quick facts">
+                  <li class="chip">Speed swimmer</li>
+                  <li class="chip">Orange beak</li>
+                  <li class="chip">White bonnet</li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="species-panel species-panel--little" id="panel-little" role="tabpanel" aria-labelledby="tab-little" data-panel="little" tabindex="0" hidden>
+              <div class="species-visual">
+                <span class="species-visual__tag">Specimen 03 · Pocket-sized</span>
+                <div class="species-visual__orbit" aria-hidden="true"></div>
+                <div class="species-ruler" aria-hidden="true"><span>33 cm</span><i></i><span>0 cm</span></div>
+
+                <svg class="species-portrait" viewBox="0 0 340 430" role="img" aria-label="Illustration of a small little blue penguin with slate-blue feathers">
+                  <defs>
+                    <linearGradient id="little-body" x1="122" y1="138" x2="238" y2="387" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#6e8d9f"/>
+                      <stop offset=".5" stop-color="#405f73"/>
+                      <stop offset="1" stop-color="#2b485d"/>
+                    </linearGradient>
+                    <linearGradient id="little-belly" x1="170" y1="222" x2="170" y2="392" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#fffdf2"/>
+                      <stop offset=".85" stop-color="#f4eedc"/>
+                      <stop offset="1" stop-color="#dfe2d4"/>
+                    </linearGradient>
+                    <linearGradient id="little-beak" x1="170" y1="185" x2="170" y2="205" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#5c6e78"/>
+                      <stop offset="1" stop-color="#243e4c"/>
+                    </linearGradient>
+                    <radialGradient id="little-halo" cx="0" cy="0" r="1" gradientTransform="translate(170 290) rotate(90) scale(175 102)" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#b8d0f1" stop-opacity=".64"/>
+                      <stop offset="1" stop-color="#b8d0f1" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <ellipse cx="171" cy="404" rx="96" ry="17" fill="#03191d" opacity=".16"/>
+                  <ellipse cx="170" cy="327" rx="122" ry="111" fill="url(#little-halo)"/>
+                  <path d="M243 328c20 13 37 29 46 47 5 11-9 15-21 6-20-14-32-29-39-44l14-9Z" fill="#2a465b"/>
+                  <path d="M132 389c-8 5-11 13-8 19 4 7 24 8 38 4 10-3 8-15 0-22l-30-1Z" fill="#e8a26a"/>
+                  <path d="M208 389c8 5 11 13 8 19-4 7-24 8-38 4-10-3-8-15 0-22l30-1Z" fill="#e8a26a"/>
+                  <path d="M170 120c35 0 59 24 64 72 3 35 0 101-10 146-7 34-28 57-54 57s-47-23-54-57c-10-45-13-111-10-146 5-48 29-72 64-72Z" fill="url(#little-body)"/>
+                  <path d="M170 209c29 0 50 19 54 58 3 32-1 84-12 112-7 18-24 30-42 30s-35-12-42-30c-11-28-15-80-12-112 4-39 25-58 54-58Z" fill="url(#little-belly)"/>
+                  <path d="M170 216c-23 0-39 16-44 46-3 20-2 50 1 72 15-12 27-35 32-58 5-27 8-45 11-60Z" fill="#fff" opacity=".3"/>
+                  <path d="M128 153c-7 25 0 51 16 69-13 1-26-12-31-33-5-23 2-43 15-36Z" fill="#29455a"/>
+                  <path d="M212 153c7 25 0 51-16 69 13 1 26-12 31-33 5-23-2-43-15-36Z" fill="#29455a"/>
+                  <path d="M170 123c27 0 45 16 48 41 2 17-4 32-14 40-8 7-20 14-34 14s-26-7-34-14c-10-8-16-23-14-40 3-25 21-41 48-41Z" fill="#355268"/>
+                  <path d="M138 150c4-15 15-24 32-24s28 9 32 24c-7 15-18 23-32 23s-25-8-32-23Z" fill="#e7ecdf" opacity=".94"/>
+                  <circle cx="156" cy="155" r="7" fill="#122c39"/>
+                  <circle cx="184" cy="155" r="7" fill="#122c39"/>
+                  <circle cx="158" cy="153" r="2" fill="#fff"/>
+                  <circle cx="186" cy="153" r="2" fill="#fff"/>
+                  <path d="M170 161c7 0 11 4 9 11l-4 18c-1 5-9 5-10 0l-4-18c-2-7 2-11 9-11Z" fill="url(#little-beak)"/>
+                  <path d="M162 172c5 2 11 2 16 0" stroke="#a5b3b4" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+                  <path d="M214 258c11 10 20 31 20 56 0 26-8 50-18 59-7 6-12-7-10-27 2-27 2-62 0-78-1-10 4-15 8-10Z" fill="#2b475c"/>
+                  <path d="M145 245c-6 19-6 39-1 55" stroke="#e2ebef" stroke-width="2" stroke-linecap="round" opacity=".3"/>
+                  <path d="M155 350c9 7 21 10 31 7" stroke="#d0d2c3" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+                  <circle cx="231" cy="215" r="2.5" fill="#eaf4ff" opacity=".45"/>
+                  <circle cx="114" cy="236" r="2" fill="#eaf4ff" opacity=".35"/>
+                </svg>
+
+                <span class="species-visual__caption">Fig. C — small bird, big attitude</span>
+              </div>
+
+              <div class="species-info">
+                <span class="species-number" aria-hidden="true">03</span>
+                <p class="eyebrow">The tiny one</p>
+                <h3>Little blue <em>penguin</em></h3>
+                <p class="species-latin">Eudyptula minor · kororā</p>
+                <p class="species-blurb">
+                  The smallest penguin of them all, with slate-blue feathers and a talent
+                  for coming home after dark. Deceptively small. Unreasonably charming.
+                </p>
+
+                <dl class="species-stats">
+                  <div><dt>Height</dt><dd>about 33 cm</dd></div>
+                  <div><dt>Home</dt><dd>Australia &amp; Aotearoa</dd></div>
+                  <div><dt>Arrives</dt><dd>After dusk</dd></div>
+                </dl>
+
+                <blockquote class="species-fact">
+                  <span>Field note</span>
+                  Known as kororā in te reo Māori, little penguins often return from a day
+                  of fishing under cover of darkness, in small, noisy rafts.
+                </blockquote>
+
+                <ul class="species-chips" aria-label="Little blue penguin quick facts">
+                  <li class="chip">Smallest species</li>
+                  <li class="chip">Blue feathers</li>
+                  <li class="chip">Night commuter</li>
+                </ul>
+              </div>
+            </section>
+          </div>
+
+          <div class="specimen-lab__footer">
+            <span>Please admire from a respectful distance.</span>
+            <span class="specimen-lab__coords">64° 00′ S · 62° 00′ W</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="margin-notes section" aria-labelledby="margin-heading">
+      <div class="shell">
+        <div class="margin-heading">
+          <div data-reveal>
+            <p class="kicker-number"><span>02</span> Marginalia</p>
+            <h2 id="margin-heading">Things worth<br><em>knowing.</em></h2>
+          </div>
+          <p class="lede" data-reveal style="--reveal-delay: 90ms">
+            A few loose facts, gathered between glaciers and stapled together with
+            the sort of enthusiasm usually reserved for a very good sandwich.
+          </p>
+        </div>
+
+        <div class="note-grid">
+          <article class="field-note field-note--one" data-reveal>
+            <span class="field-note__tape" aria-hidden="true"></span>
+            <p class="field-note__meta">On romance · note 01</p>
+            <div class="field-note__icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <path d="M20 38c0-8 5-15 12-15s12 7 12 15c0 7-5 12-12 12s-12-5-12-12Z" fill="var(--coral)" opacity=".16"/>
+                <path d="M20 38c0-8 5-15 12-15s12 7 12 15c0 7-5 12-12 12s-12-5-12-12Z" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M14 45c4-2 5-8 4-14 3 4 7 6 10 6M50 45c-4-2-5-8-4-14-3 4-7 6-10 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="29" cy="36" r="1.5" fill="currentColor"/><circle cx="35" cy="36" r="1.5" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3>Some species propose with a pebble.</h3>
+            <p>
+              In several penguin colonies, a smooth, well-chosen pebble is a serious
+              romantic gesture — and prime nest-building real estate. No pressure.
+            </p>
+            <span class="field-note__number" aria-hidden="true">01</span>
+          </article>
+
+          <article class="field-note field-note--two" data-reveal style="--reveal-delay: 100ms">
+            <span class="field-note__tape" aria-hidden="true"></span>
+            <p class="field-note__meta">On moving · note 02</p>
+            <div class="field-note__icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <path d="M9 35c7-1 13-5 18-12 3 10 8 16 16 18-9 2-15 7-18 15-4-9-9-17-16-21Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M39 15c2-3 5-4 8-3M45 25c4 0 7 2 8 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="43" cy="36" r="2" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3>They fly. Just not through the air.</h3>
+            <p>
+              A penguin's wings are flippers, built for water. Gentoos can cruise at
+              around 36 km/h underwater — faster than most of us manage on a bicycle.
+            </p>
+            <span class="field-note__number" aria-hidden="true">02</span>
+          </article>
+
+          <article class="field-note field-note--three" data-reveal style="--reveal-delay: 200ms">
+            <span class="field-note__tape" aria-hidden="true"></span>
+            <p class="field-note__meta">On company · note 03</p>
+            <div class="field-note__icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <circle cx="21" cy="33" r="8" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="33" cy="27" r="10" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="45" cy="36" r="8" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M27 40c3 5 7 8 13 9M13 47c4 0 7-1 10-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>The huddle is a team sport.</h3>
+            <p>
+              Emperor penguins brave brutal Antarctic winters by packing into shifting
+              huddles, taking turns on the cold outside while the middle stays toasty.
+            </p>
+            <span class="field-note__number" aria-hidden="true">03</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="care-section" id="care" aria-labelledby="care-heading">
+      <div class="shell">
+        <div class="care-intro">
+          <div data-reveal>
+            <p class="eyebrow eyebrow--light">03 · Share the shore</p>
+            <h2 id="care-heading">Keep the cool<br><em>cool.</em></h2>
+          </div>
+          <p data-reveal style="--reveal-delay: 90ms">
+            Penguins have enough on their plate without us making it harder. The good
+            news: looking after their world is mostly about leaving things a little better
+            than we found them.
+          </p>
+        </div>
+
+        <div class="care-grid">
+          <article class="care-item" data-reveal>
+            <span class="care-item__number">01</span>
+            <h3>Give them room.</h3>
+            <p>Wildlife is not a photo booth. Keep a respectful distance, especially near nests and shoreline paths.</p>
+          </article>
+          <article class="care-item" data-reveal style="--reveal-delay: 90ms">
+            <span class="care-item__number">02</span>
+            <h3>Think before you toss.</h3>
+            <p>Loose plastic and fishing line can end up in the food chain. Pack it out, choose reusables, and pick up a little extra.</p>
+          </article>
+          <article class="care-item" data-reveal style="--reveal-delay: 180ms">
+            <span class="care-item__number">03</span>
+            <h3>Back the blue.</h3>
+            <p>Support local conservation groups, responsible fisheries, and the scientists keeping an eye on penguin colonies.</p>
+          </article>
+        </div>
+
+        <div class="care-cta" data-reveal>
+          <p class="serif-italic">The penguins have enough extreme sports on their calendar.</p>
+          <a class="btn btn--light" href="play.html">
+            <span>Let Pip do the sliding</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Pebble Club home">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <path d="M20 5.5c7.2 0 11.5 5 11.5 13.8 0 9.1-4.8 15.2-11.5 15.2S8.5 28.4 8.5 19.3C8.5 10.5 12.8 5.5 20 5.5Z" fill="currentColor"/>
+                <ellipse cx="20" cy="23.5" rx="6.5" ry="7.3" fill="#f3f1e6"/>
+                <circle cx="16.7" cy="15.7" r="1.5" fill="#f3f1e6"/>
+                <circle cx="23.3" cy="15.7" r="1.5" fill="#f3f1e6"/>
+                <path d="m20 17.8 3 3.2-3 3.4-3-3.4 3-3.2Z" fill="#f8785c"/>
+              </svg>
+            </span>
+            <span>Pebble Club<sup>®</sup></span>
+          </a>
+          <p class="footer-tagline">A small club for<br><em>cool birds.</em></p>
+        </div>
+        <div class="footer-nav footer-nav--one">
+          <p class="footer-heading">Explore</p>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="play.html">Glacier Glide</a>
+            <a href="field.html">Field notes</a>
+          </div>
+        </div>
+        <div class="footer-nav footer-nav--two">
+          <p class="footer-heading">Small print</p>
+          <div class="footer-links">
+            <a href="field.html#care">Care for the ice</a>
+            <a href="play.html#how-to-play">How to play</a>
+            <a href="index.html">Back to the top</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1c4.4 0 8 3.6 8 8s-3.6 8-8 8-8-3.6-8-8 3.6-8 8-8Zm0 2a6 6 0 1 0 0 12A6 6 0 0 0 10 3Z"/></svg>
+          Made somewhere cold · <span data-year>2026</span> Pebble Club
+        </p>
+        <p>No penguins were hurried in the making of this website.</p>
+      </div>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">PEBBLE CLUB</div>
+  </footer>
+</body>
+</html>
